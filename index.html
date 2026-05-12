@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Sorgue Sauvage – Kayak & Aventures</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--eau:#0e6b7e;--eau2:#1a8fa6;--mousse:#3d6b4f;--sable:#f0e8d8;--soleil:#e8931a;--soleil2:#fdb54a;--blanc:#faf8f4;--nuit:#0a1f26;--nuit2:#122b35;--gris:#eaf1f3;--text:#1a3540}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--blanc);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:1rem 3rem;background:transparent;transition:background .4s,padding .3s}
+nav.scrolled{background:rgba(10,31,38,.96);padding:.7rem 3rem;backdrop-filter:blur(10px)}
+.nav-logo{display:flex;align-items:center;gap:.6rem}
+.nav-logo-icon{width:36px;height:36px;background:var(--soleil);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:#fff;letter-spacing:.02em}
+.nav-logo-text span{color:var(--soleil2)}
+nav ul{list-style:none;display:flex;align-items:center;gap:2.5rem}
+nav ul a{color:rgba(255,255,255,.75);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;transition:color .2s}
+nav ul a:hover{color:#fff}
+.nav-cta{background:var(--soleil)!important;color:var(--nuit)!important;padding:.5rem 1.3rem;border-radius:2rem}
+#accueil{min-height:100vh;position:relative;display:flex;align-items:flex-end;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=1800&q=85') center/cover no-repeat}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(to right,rgba(10,31,38,.88) 40%,rgba(10,31,38,.25) 100%)}
+.hero-fade{position:absolute;bottom:0;left:0;right:0;height:220px;background:linear-gradient(to top,var(--blanc),transparent)}
+.hero-inner{position:relative;z-index:2;padding:0 3rem 5rem;max-width:700px}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,147,26,.15);border:1px solid rgba(232,147,26,.4);color:var(--soleil2);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;padding:.4rem 1rem;border-radius:2rem;margin-bottom:1.8rem;animation:up .6s both}
+h1{font-family:'Cormorant Garamond',serif;font-size:clamp(3rem,6vw,5.2rem);color:#fff;line-height:1.05;animation:up .7s .1s both}
+h1 em{color:var(--soleil2);font-style:italic}
+.hero-sub{margin-top:1.4rem;color:rgba(255,255,255,.75);font-size:1.05rem;font-weight:300;line-height:1.8;max-width:480px;animation:up .7s .2s both}
+.hero-btns{margin-top:2.5rem;display:flex;gap:1rem;flex-wrap:wrap;animation:up .7s .3s both}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 2rem;border-radius:3rem;font-size:.9rem;font-weight:600;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.btn-gold{background:var(--soleil);color:var(--nuit)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(232,147,26,.45)}
+.btn-ghost{border:1.5px solid rgba(255,255,255,.5);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1);border-color:#fff}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3rem;animation:up .7s .4s both}
+.hero-stat .num{font-family:'Cormorant Garamond',serif;font-size:2rem;color:#fff;line-height:1}
+.hero-stat .lbl{font-size:.75rem;color:rgba(255,255,255,.55);margin-top:.2rem;letter-spacing:.05em}
+.acts{background:var(--nuit);padding:1.8rem 3rem;display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap}
+.act-pill{display:flex;align-items:center;gap:.6rem;color:rgba(255,255,255,.6);font-size:.82rem;padding:.5rem 1.2rem;border:1px solid rgba(255,255,255,.1);border-radius:3rem}
+.act-pill strong{color:#fff}
+section{padding:6rem 3rem}
+.section-inner{max-width:1140px;margin:0 auto}
+.section-tag{font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--eau2);font-weight:600;margin-bottom:.6rem}
+h2{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3.2rem);color:var(--nuit);line-height:1.15;margin-bottom:1rem}
+.section-lead{color:#5a7580;font-size:1rem;line-height:1.8;max-width:500px}
+#kayak{background:var(--blanc)}
+.kayak-layout{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;margin-top:3.5rem}
+.kayak-photos{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto auto;gap:.8rem}
+.photo-main{grid-column:1/3;border-radius:1.2rem;overflow:hidden;height:280px;position:relative}
+.photo-main img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-sm{border-radius:.9rem;overflow:hidden;height:180px}
+.photo-sm img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-badge{position:absolute;bottom:1rem;left:1rem;background:var(--soleil);color:var(--nuit);font-weight:700;font-size:1.3rem;padding:.5rem 1rem;border-radius:.6rem}
+.kayak-info{display:flex;flex-direction:column;gap:1.2rem}
+.feat{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.2rem;background:var(--gris);border-radius:.9rem;border:1px solid #ddeaed;transition:background .2s}
+.feat:hover{background:#d8eaee}
+.feat-icon{width:40px;height:40px;background:var(--eau);color:#fff;border-radius:.6rem;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.feat-title{font-weight:600;font-size:.9rem;margin-bottom:.25rem}
+.feat-desc{font-size:.82rem;color:#5a7580;line-height:1.55}
+.tarifs{margin-top:.5rem}
+.tarif-row{display:grid;grid-template-columns:2fr 1fr 1.5fr auto;gap:.5rem;align-items:center;padding:.8rem 1rem;border-radius:.7rem;transition:background .15s}
+.tarif-row:hover{background:var(--gris)}
+.tarif-row+.tarif-row{border-top:1px solid #e5edf0}
+.tarif-row.star{background:rgba(232,147,26,.1);border:1px solid rgba(232,147,26,.25)!important}
+.tarif-name{font-weight:500;font-size:.9rem}
+.tarif-dur{font-size:.8rem;color:#7a9099}
+.tarif-inclus{font-size:.8rem;color:#7a9099}
+.tarif-prix{font-size:1.1rem;font-weight:700;color:var(--eau);text-align:right}
+.tarif-row.star .tarif-prix{color:var(--soleil)}
+.avis-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.5rem}
+.avis{background:#fff;border:1px solid #e0eaed;border-radius:1rem;padding:1.2rem}
+.avis-stars{color:var(--soleil);font-size:.85rem;margin-bottom:.6rem}
+.avis-txt{font-size:.85rem;line-height:1.65;color:#4a6570;margin-bottom:.8rem}
+.avis-who{font-size:.78rem;font-weight:600;color:var(--nuit)}
+#formule{background:url('https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1400&q=80') center/cover;position:relative}
+#formule::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(14,107,126,.92),rgba(61,107,79,.88))}
+#formule .section-inner{position:relative;z-index:1}
+#formule .section-tag{color:rgba(255,255,255,.65)}
+#formule h2{color:#fff}
+.formule-card{margin-top:2.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:1.8rem;padding:3rem;display:grid;grid-template-columns:1fr auto;gap:3rem;align-items:center;backdrop-filter:blur(4px)}
+.formule-list{display:flex;flex-direction:column;gap:.9rem}
+.formule-item{display:flex;align-items:center;gap:.8rem;color:rgba(255,255,255,.9);font-size:.95rem}
+.fi-check{width:22px;height:22px;background:var(--soleil);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;flex-shrink:0}
+.prix-block{text-align:center}
+.prix-lbl{color:rgba(255,255,255,.6);font-size:.82rem;margin-bottom:.3rem}
+.prix-num{font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--soleil2);line-height:1}
+.prix-num sup{font-size:2rem;vertical-align:top;margin-top:.8rem;margin-right:.2rem}
+.prix-sub{font-size:.82rem;color:rgba(255,255,255,.55);margin-top:.3rem}
+.btn-blanc{display:inline-block;margin-top:1.5rem;background:#fff;color:var(--nuit);padding:.85rem 2.2rem;border-radius:3rem;font-weight:600;font-size:.9rem;text-decoration:none;transition:transform .2s}
+.btn-blanc:hover{transform:translateY(-2px)}
+#trottinettes{background:var(--nuit)}
+#trottinettes .section-tag{color:rgba(255,255,255,.45)}
+#trottinettes h2{color:var(--sable)}
+#trottinettes .section-lead{color:rgba(255,255,255,.45)}
+.trotti-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem;margin-top:3rem}
+.trotti-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:1.2rem;overflow:hidden;transition:transform .25s,border-color .25s}
+.trotti-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.18)}
+.trotti-img{height:210px;overflow:hidden;position:relative}
+.trotti-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.trotti-card:hover .trotti-img img{transform:scale(1.05)}
+.trotti-tag{position:absolute;top:.9rem;left:.9rem;background:var(--soleil);color:var(--nuit);font-size:.72rem;font-weight:700;padding:.3rem .8rem;border-radius:2rem;letter-spacing:.05em;text-transform:uppercase}
+.trotti-body{padding:1.3rem}
+.trotti-title{font-weight:600;color:#fff;font-size:1rem;margin-bottom:.4rem}
+.trotti-desc{font-size:.82rem;color:rgba(255,255,255,.45);line-height:1.65;margin-bottom:1rem}
+.trotti-footer{display:flex;align-items:center;justify-content:space-between}
+.trotti-prix{font-size:1.05rem;font-weight:700;color:var(--soleil2)}
+.trotti-dur{font-size:.78rem;color:rgba(255,255,255,.35)}
+.eco-row{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:2.5rem}
+.eco-tag{display:flex;align-items:center;gap:.4rem;background:rgba(61,107,79,.3);border:1px solid rgba(61,107,79,.5);color:#8ddba8;font-size:.78rem;padding:.35rem .9rem;border-radius:2rem}
+#galerie{background:var(--blanc);padding:5rem 3rem}
+.galerie-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px 200px;gap:.8rem;margin-top:2rem}
+.gal-item{border-radius:.9rem;overflow:hidden;position:relative}
+.gal-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal-item:hover img{transform:scale(1.07)}
+.gal-item.big{grid-column:1/3;grid-row:1/3}
+.gal-item.tall{grid-row:1/3}
+.gal-overlay{position:absolute;inset:0;background:rgba(10,31,38,0);transition:background .3s;display:flex;align-items:flex-end;padding:1rem}
+.gal-item:hover .gal-overlay{background:rgba(10,31,38,.35)}
+.gal-label{color:#fff;font-size:.8rem;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;letter-spacing:.05em;text-transform:uppercase}
+.gal-item:hover .gal-label{opacity:1;transform:none}
+#contact{background:var(--blanc)}
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:4rem;margin-top:3.5rem}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.ci{display:flex;gap:.9rem;align-items:flex-start}
+.ci-icon{width:40px;height:40px;background:var(--gris);border:1px solid #d5e5ea;border-radius:.65rem;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.ci-lbl{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--eau);font-weight:600;margin-bottom:.25rem}
+.ci-val{font-size:.9rem;line-height:1.55}
+.horo-grid{display:grid;grid-template-columns:1fr 1fr;gap:.3rem .8rem;font-size:.82rem}
+.horo-day{color:#7a9099}
+.horo-h{font-weight:500}
+.map-box{margin-top:1.5rem;border-radius:1rem;overflow:hidden;height:180px;background:linear-gradient(135deg,#cce5ed,#d8eee5);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:.4rem;color:var(--eau);border:1px solid #c5dde3}
+.map-box .map-icon{font-size:2.5rem}
+.map-box p{font-size:.85rem;font-weight:500}
+.social-row{display:flex;gap:.6rem;margin-top:1.2rem}
+.soc{padding:.45rem 1rem;border-radius:2rem;font-size:.8rem;font-weight:500;text-decoration:none;border:1.5px solid;display:flex;align-items:center;gap:.35rem;transition:background .2s,color .2s}
+.soc.ig{color:#c13584;border-color:#c13584}
+.soc.ig:hover{background:#c13584;color:#fff}
+.soc.fb{color:#1877f2;border-color:#1877f2}
+.soc.fb:hover{background:#1877f2;color:#fff}
+form{display:flex;flex-direction:column;gap:.85rem}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+input,select,textarea{width:100%;padding:.8rem 1rem;border:1.5px solid #d5e2e6;border-radius:.6rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.88rem;background:#fff;color:var(--text);transition:border-color .2s;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--eau2)}
+textarea{resize:vertical;min-height:100px}
+.form-btn{background:var(--eau);color:#fff;border:none;padding:.95rem;border-radius:3rem;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:600;cursor:pointer;transition:background .2s,transform .2s}
+.form-btn:hover{background:var(--eau2);transform:translateY(-1px)}
+.faq{margin-top:3.5rem}
+.faq h3{font-family:'Cormorant Garamond',serif;font-size:1.8rem;margin-bottom:1.2rem;color:var(--nuit)}
+.faq-item{border-bottom:1px solid #e0eaed}
+.faq-q{width:100%;background:none;border:none;text-align:left;padding:1rem 0;font-family:'Plus Jakarta Sans',sans-serif;font-size:.9rem;font-weight:500;color:var(--text);cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q::after{content:'+';font-size:1.3rem;color:var(--eau)}
+.faq-q.open::after{content:'−'}
+.faq-a{display:none;padding-bottom:1rem;font-size:.85rem;color:#5a7580;line-height:1.75}
+.faq-a.open{display:block}
+footer{background:var(--nuit);padding:3rem;text-align:center}
+.footer-logo{font-family:'Cormorant Garamond',serif;font-size:1.6rem;color:var(--sable);margin-bottom:.5rem}
+.footer-logo span{color:var(--soleil2)}
+footer p{font-size:.82rem;color:rgba(255,255,255,.35);margin-top:.4rem;line-height:1.7}
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+@media(max-width:900px){
+  nav ul{display:none}
+  section{padding:4rem 1.5rem}
+  .kayak-layout,.contact-grid,.formule-card{grid-template-columns:1fr}
+  .trotti-grid,.avis-wrap{grid-template-columns:1fr}
+  .galerie-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-item.big,.gal-item.tall{grid-column:auto;grid-row:auto}
+  .hero-inner{padding:0 1.5rem 4rem}
+  .hero-stats{gap:1.5rem}
+  .frow{grid-template-columns:1fr}
+  .acts{padding:1.5rem}
+  .tarif-row{grid-template-columns:1fr auto}
+  .tarif-dur,.tarif-inclus{display:none}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🛶</div>
+    <div class="nav-logo-text">La Sorgue <span>Sauvage</span></div>
+  </div>
+  <ul>
+    <li><a href="#accueil">Accueil</a></li>
+    <li><a href="#kayak">Kayak</a></li>
+    <li><a href="#trottinettes">Trottinettes</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact" class="nav-cta">Réserver</a></li>
+  </ul>
+</nav>
+
+<section id="accueil">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-fade"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">📍 Fontaine-de-Vaucluse, Provence</div>
+    <h1>Vivez<br>la <em>Sorgue</em><br>autrement</h1>
+    <p class="hero-sub">Kayak, balades nature et trottinettes électriques au cœur de la Provence. Des aventures mémorables pour familles, amis et groupes.</p>
+    <div class="hero-btns">
+      <a href="#formule" class="btn btn-gold">⭐ Formule à 28 €</a>
+      <a href="#kayak" class="btn btn-ghost">Découvrir →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">+1200</div><div class="lbl">clients satisfaits</div></div>
+      <div class="hero-stat"><div class="num">3</div><div class="lbl">parcours kayak</div></div>
+      <div class="hero-stat"><div class="num">7j/7</div><div class="lbl">avril – octobre</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="acts">
+  <div class="act-pill">🛶 <strong>Location kayak</strong> dès 14 €</div>
+  <div class="act-pill">⭐ <strong>Formule après-midi</strong> 28 € tout compris</div>
+  <div class="act-pill">⚡ <strong>Trottinettes électriques</strong> dès 12 €/h</div>
+  <div class="act-pill">🥐 <strong>Goûter provençal</strong> inclus dans la formule</div>
+</div>
+
+<section id="kayak">
+  <div class="section-inner">
+    <p class="section-tag reveal">Notre activité principale</p>
+    <h2 class="reveal">Balades en kayak<br>sur la Sorgue</h2>
+    <p class="section-lead reveal">Glissez sur les eaux cristallines de la Sorgue, l'une des rivières les plus belles de France. Parcours adaptés à tous les niveaux.</p>
+    <div class="kayak-layout">
+      <div class="kayak-photos reveal">
+        <div class="photo-main">
+          <img src="https://images.unsplash.com/photo-1544551763-92ab472cad5d?w=900&q=85" alt="Kayak sur la Sorgue" loading="lazy">
+          <div class="photo-badge">⭐ 28 € / pers.</div>
+        </div>
+        <div class="photo-sm"><img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=80" alt="Paysage rivière" loading="lazy"></div>
+        <div class="photo-sm"><img src="https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?w=500&q=80" alt="Kayak famille" loading="lazy"></div>
+      </div>
+      <div class="kayak-info reveal">
+        <div class="feat">
+          <div class="feat-icon">🗺️</div>
+          <div><div class="feat-title">3 parcours disponibles</div><div class="feat-desc">Balade familiale (1h30) · Parcours découverte (2h) · Circuit sportif (4h). Niveaux débutant à confirmé.</div></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🦺</div>
+          <div><div class="feat-title">Équipement complet fourni</div><div class="feat-desc">Gilet homologué, pagaie, combinaison néoprène si besoin, waterproof bag et briefing sécurité inclus.</div></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">🕘</div>
+          <div><div class="feat-title">Horaires de départ</div><div class="feat-desc">Départs à 9h, 11h, 14h et 16h · Ouvert 7j/7 d'avril à octobre · Fermeture en cas d'orage.</div></div>
+        </div>
+        <div class="feat">
+          <div class="feat-icon">⛑️</div>
+          <div><div class="feat-title">Sécurité & encadrement</div><div class="feat-desc">Moniteurs diplômés d'État · Assuré RC · Balise de sécurité sur chaque embarcation.</div></div>
+        </div>
+        <div class="tarifs">
+          <div class="tarif-row" style="border-bottom:2px solid #e0eaed;padding-bottom:.5rem">
+            <span style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7a9099">Formule</span>
+            <span style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7a9099">Durée</span>
+            <span style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7a9099">Inclus</span>
+            <span style="font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:#7a9099;text-align:right">Prix</span>
+          </div>
+          <div class="tarif-row"><span class="tarif-name">Kayak solo</span><span class="tarif-dur">1h30</span><span class="tarif-inclus">Gilet + pagaie</span><span class="tarif-prix">14 €</span></div>
+          <div class="tarif-row"><span class="tarif-name">Kayak duo</span><span class="tarif-dur">2h</span><span class="tarif-inclus">Équipement</span><span class="tarif-prix">22 €</span></div>
+          <div class="tarif-row star"><span class="tarif-name">⭐ Formule après-midi</span><span class="tarif-dur">Demi-j.</span><span class="tarif-inclus">Tout inclus + goûter</span><span class="tarif-prix">28 €</span></div>
+          <div class="tarif-row"><span class="tarif-name">Groupe (10+)</span><span class="tarif-dur">Au choix</span><span class="tarif-inclus">Dégressif</span><span class="tarif-prix">Devis</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="avis-wrap reveal">
+      <div class="avis"><div class="avis-stars">★★★★★</div><p class="avis-txt">Expérience magnifique ! L'eau est d'un bleu incroyable et le personnel est très accueillant. Le goûter était délicieux, on est repartis avec de supers souvenirs !</p><div class="avis-who">Marie-Claire D. · Marseille</div></div>
+      <div class="avis"><div class="avis-stars">★★★★★</div><p class="avis-txt">Mes enfants ont adoré. Le moniteur était super patient. On reviendra l'année prochaine sans hésiter ! Cadre naturel exceptionnel.</p><div class="avis-who">Thomas & famille · Lyon</div></div>
+      <div class="avis"><div class="avis-stars">★★★★☆</div><p class="avis-txt">Superbe balade sur la Sorgue, la formule à 28€ est vraiment un excellent rapport qualité-prix. On a fait le parcours sportif et c'était intense !</p><div class="avis-who">Sofía R. · Paris</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="formule">
+  <div class="section-inner">
+    <p class="section-tag reveal">Notre best-seller</p>
+    <h2 class="reveal" style="color:#fff">La formule après-midi<br><em style="font-style:italic">tout compris</em></h2>
+    <div class="formule-card reveal">
+      <div class="formule-list">
+        <div class="formule-item"><div class="fi-check">✓</div> Location du kayak (2h de balade guidée)</div>
+        <div class="formule-item"><div class="fi-check">✓</div> Équipement complet : gilet, pagaie, waterproof bag</div>
+        <div class="formule-item"><div class="fi-check">✓</div> Goûter provençal : navettes, fruits de saison, boisson</div>
+        <div class="formule-item"><div class="fi-check">✓</div> Briefing sécurité & accompagnement moniteur</div>
+        <div class="formule-item"><div class="fi-check">✓</div> Accès aux photos souvenir en ligne</div>
+        <div class="formule-item"><div class="fi-check">✓</div> Assurance responsabilité civile incluse</div>
+      </div>
+      <div class="prix-block">
+        <div class="prix-lbl">Par personne</div>
+        <div class="prix-num"><sup>€</sup>28</div>
+        <div class="prix-sub">Demi-journée · Tous niveaux</div>
+        <a href="#contact" class="btn-blanc">Je réserve maintenant</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="trottinettes">
+  <div class="section-inner">
+    <p class="section-tag reveal">Toute l'année · Éco-mobilité</p>
+    <h2 class="reveal">Trottinettes électriques<br>tout-terrain</h2>
+    <p class="section-lead reveal">Explorez les chemins de Provence en dehors de la haute saison. Nos trottinettes puissantes ouvrent les sentiers les plus beaux de la région.</p>
+    <div class="trotti-grid">
+      <div class="trotti-card reveal">
+        <div class="trotti-img">
+          <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Trottinette balade" loading="lazy">
+          <div class="trotti-tag">Débutant</div>
+        </div>
+        <div class="trotti-body">
+          <div class="trotti-title">Balade découverte</div>
+          <div class="trotti-desc">1h sur les chemins autour de Fontaine-de-Vaucluse. Idéal pour les familles et premières fois.</div>
+          <div class="trotti-footer"><span class="trotti-prix">12 € / h</span><span class="trotti-dur">1 heure</span></div>
+        </div>
+      </div>
+      <div class="trotti-card reveal">
+        <div class="trotti-img">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=700&q=80" alt="Trottinette tout-terrain" loading="lazy">
+          <div class="trotti-tag">Intermédiaire</div>
+        </div>
+        <div class="trotti-body">
+          <div class="trotti-title">Circuit tout-terrain</div>
+          <div class="trotti-desc">Demi-journée sur les reliefs provençaux. Sensations fortes garanties, panoramas exceptionnels.</div>
+          <div class="trotti-footer"><span class="trotti-prix">35 € / demi-j.</span><span class="trotti-dur">4 heures</span></div>
+        </div>
+      </div>
+      <div class="trotti-card reveal">
+        <div class="trotti-img">
+          <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=700&q=80" alt="Balade nature" loading="lazy">
+          <div class="trotti-tag">Aventure</div>
+        </div>
+        <div class="trotti-body">
+          <div class="trotti-title">Journée nature</div>
+          <div class="trotti-desc">Explorez les Monts du Vaucluse à votre rythme. Carte GPS, chargeur et pique-nique fournis.</div>
+          <div class="trotti-footer"><span class="trotti-prix">55 € / journée</span><span class="trotti-dur">8 heures</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="eco-row reveal">
+      <div class="eco-tag">🌱 Zéro émission</div>
+      <div class="eco-tag">🔋 Batterie longue durée</div>
+      <div class="eco-tag">♻️ Mobilité douce</div>
+      <div class="eco-tag">🌳 Respect des sentiers</div>
+      <div class="eco-tag">🔇 Silencieuses</div>
+    </div>
+  </div>
+</section>
+
+<section id="galerie">
+  <div class="section-inner">
+    <p class="section-tag reveal">Nos moments</p>
+    <h2 class="reveal">Galerie photo</h2>
+    <div class="galerie-grid reveal">
+      <div class="gal-item big">
+        <img src="https://images.unsplash.com/photo-1530549387789-4c1017266635?w=900&q=80" alt="Kayak groupe" loading="lazy">
+        <div class="gal-overlay"><span class="gal-label">Kayak en groupe</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=500&q=80" alt="Nature Provence" loading="lazy">
+        <div class="gal-overlay"><span class="gal-label">Paysages provençaux</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=500&q=80" alt="Montagne Vaucluse" loading="lazy">
+        <div class="gal-overlay"><span class="gal-label">Monts du Vaucluse</span></div>
+      </div>
+      <div class="gal-item tall">
+        <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=500&q=80" alt="Rivière claire" loading="lazy">
+        <div class="gal-overlay"><span class="gal-label">Eaux de la Sorgue</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=500&q=80" alt="Gorge rivière" loading="lazy">
+        <div class="gal-overlay"><span class="gal-label">Gorges sauvages</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-tag reveal">Nous contacter</p>
+    <h2 class="reveal">Réservation & Contact</h2>
+    <p class="section-lead reveal">Une question ? Envie de réserver ? Écrivez-nous, on répond sous 24h !</p>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="ci"><div class="ci-icon">📍</div><div><div class="ci-lbl">Adresse</div><div class="ci-val">12 Chemin du Moulin<br>84800 Fontaine-de-Vaucluse</div></div></div>
+        <div class="ci"><div class="ci-icon">📞</div><div><div class="ci-lbl">Téléphone</div><div class="ci-val">04 90 XX XX XX</div></div></div>
+        <div class="ci"><div class="ci-icon">✉️</div><div><div class="ci-lbl">Email</div><div class="ci-val">contact@lasorguesauvage.fr</div></div></div>
+        <div class="ci"><div class="ci-icon">🕐</div><div><div class="ci-lbl">Horaires</div><div class="horo-grid"><span class="horo-day">Lun – Ven</span><span class="horo-h">9h – 18h</span><span class="horo-day">Samedi</span><span class="horo-h">8h – 19h</span><span class="horo-day">Dimanche</span><span class="horo-h">9h – 17h</span></div></div></div>
+        <div class="social-row"><a href="#" class="soc ig">📸 Instagram</a><a href="#" class="soc fb">👍 Facebook</a></div>
+        <div class="map-box"><div class="map-icon">🗺️</div><p>Fontaine-de-Vaucluse, Vaucluse (84)</p></div>
+      </div>
+      <div class="reveal">
+        <form onsubmit="send(event)">
+          <div class="frow"><input type="text" placeholder="Prénom" required><input type="text" placeholder="Nom" required></div>
+          <input type="email" placeholder="Email" required>
+          <input type="tel" placeholder="Téléphone">
+          <select><option value="" disabled selected>Activité souhaitée…</option><option>⭐ Formule après-midi (28 €)</option><option>Kayak solo (14 €)</option><option>Kayak duo (22 €)</option><option>Trottinette – Balade découverte</option><option>Trottinette – Circuit tout-terrain</option><option>Trottinette – Journée nature</option><option>Réservation groupe</option></select>
+          <input type="date">
+          <textarea placeholder="Message, nombre de participants, questions…"></textarea>
+          <button type="submit" class="form-btn">Envoyer ma demande ✉️</button>
+        </form>
+      </div>
+    </div>
+    <div class="faq reveal">
+      <h3>Questions fréquentes</h3>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Faut-il savoir nager ?</button><p class="faq-a">Il est recommandé de savoir nager. Tous nos participants sont équipés de gilets homologués. Nos moniteurs diplômés assurent la sécurité à chaque sortie.</p></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Y a-t-il un âge minimum ?</button><p class="faq-a">Pour le kayak : dès 6 ans en kayak duo avec un adulte. Pour les trottinettes : 14 ans minimum. Contactez-nous pour les tout-petits, des solutions existent !</p></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Peut-on venir en groupe ?</button><p class="faq-a">Oui, jusqu'à 30 personnes ! Tarifs dégressifs à partir de 10 participants. Idéal pour les sorties d'entreprise, EVG, anniversaires ou classes de découverte.</p></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Que contient le goûter de la formule à 28 € ?</button><p class="faq-a">Un goûter provençal maison : navettes fraîches, fruits de saison, jus de fruits ou limonade artisanale. Tout est préparé avec des produits locaux.</p></div>
+      <div class="faq-item"><button class="faq-q" onclick="faq(this)">Faut-il réserver à l'avance ?</button><p class="faq-a">Fortement conseillé en juillet-août. Hors saison, appelez la veille. La réservation en ligne est disponible 7j/7 sur notre site.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">La Sorgue <span>Sauvage</span></div>
+  <p>12 Chemin du Moulin · 84800 Fontaine-de-Vaucluse</p>
+  <p>📞 04 90 XX XX XX · ✉️ contact@lasorguesauvage.fr</p>
+  <p style="margin-top:1rem">© 2025 La Sorgue Sauvage · Tous droits réservés</p>
+</footer>
+
+<script>
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 60));
+function faq(btn) { btn.classList.toggle('open'); btn.nextElementSibling.classList.toggle('open'); }
+function send(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-btn');
+  btn.textContent = '✅ Demande envoyée !';
+  btn.style.background = 'var(--mousse)';
+  setTimeout(() => { btn.textContent = 'Envoyer ma demande ✉️'; btn.style.background = ''; e.target.reset(); }, 3000);
+}
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => { if (e.isIntersecting) { setTimeout(() => e.target.classList.add('on'), i * 80); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
